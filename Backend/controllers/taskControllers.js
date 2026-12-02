@@ -7,7 +7,8 @@ const createTask=async(req,res,next)=>{
             title,
             description,
             status,
-            priority
+            priority,
+            user:req.user.id
         })
         res.status(201).json({msg:"task created",data:task})
         
@@ -18,7 +19,7 @@ const createTask=async(req,res,next)=>{
 
 const getTasks=async(req,res,next)=>{
     try {
-        const tasks=await Task.find()
+        const tasks=await Task.find({user:req.user.id})
         res.status(200).json({data:tasks})
     } catch (error) {
         next(error)
@@ -27,7 +28,7 @@ const getTasks=async(req,res,next)=>{
 
 const getTaskById=async(req,res,next)=>{
     try {
-        const task=await Task.findById(req.params.id)
+        const task=await Task.findById(req.params.id,{user:req.user.id})
         if(!task){
             res.status(400).json({
                 msg:"no task matching id"
@@ -43,7 +44,8 @@ const updateTask=async(req,res,next)=>{
     try {
         const task=await Task.findByIdAndUpdate(
             req.params.id,
-            req.body
+            req.body,
+            {user:req.user.id}
         )
         if (!task) {
           res.status(400).json({
@@ -58,7 +60,7 @@ const updateTask=async(req,res,next)=>{
 
 const deleteTask=async(req,res,next)=>{
     try {
-        const task=await Task.findByIdAndDelete(req.params.id)
+        const task=await Task.findByIdAndDelete(req.params.id,{user:req.user.id})
         if (!task) {
           res.status(400).json({
             msg: 'no task matching id',

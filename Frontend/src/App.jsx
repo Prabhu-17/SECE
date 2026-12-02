@@ -1,10 +1,4 @@
 //rafce-react arrow function component export
-
-import Students from "./components/Students"
-import {Button} from '@/components/ui/button'
-import Count from "./hooks/Count"
-import Register from "./hooks/Register"
-import Users from "./hooks/Users"
 import { Route, Routes } from "react-router-dom"
 import Home from "./pages/Home"
 import About from "./pages/About"
@@ -14,6 +8,8 @@ import Navbar from "./components/Navbar"
 import Products from "./pages/Products"
 import ProductDetails from "./pages/ProductDetails"
 import Task from "./pages/Task"
+import Login from "./components/Login"
+import Register from "./components/Register"
 const App = () => {
   let name="test"
   return (
@@ -25,6 +21,8 @@ const App = () => {
           <Route path="/service" Component={Service}/> 
           <Route path="/contact" Component={Contact}/>
           <Route path="/task" Component={Task}/>
+          <Route path="/login" Component={Login}/>
+          <Route path="/register" Component={Register}/>
           <Route path="/products" Component={Products}/>
           <Route path="/productDetails/:id" Component={ProductDetails}/>
       </Routes>

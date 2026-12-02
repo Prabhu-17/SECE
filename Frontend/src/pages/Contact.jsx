@@ -1,9 +1,9 @@
-import Register from "@/hooks/Register"
+// import Register from "@/hooks/Register"
 
 const Contact = () => {
   return (
     <div>
-      <Register />
+      {/* <Register /> */}
     </div>
   )
 }
