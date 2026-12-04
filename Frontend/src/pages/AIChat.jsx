@@ -23,7 +23,7 @@ const AIChat = () => {
     }
   return (
     <div>
-      <h1>AI assistant</h1>
+      <h1 className="">AI assistant</h1>
       <form onSubmit={handleSubmit}>
         <Textarea
           rows={4}

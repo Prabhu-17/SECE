@@ -11,17 +11,21 @@ import Task from "./pages/Task"
 import Login from "./components/Login"
 import Register from "./components/Register"
 import AIChat from "./pages/AIChat"
+import SocketDemo from "./SocketDemo"
+import Chat from "./components/Chat"
 const App = () => {
   let name="test"
   return (
     <>
       <Navbar/>
+      
       <Routes>
           <Route path="/" Component={Home}/> 
           <Route path="/about" Component={About}/> 
           <Route path="/service" Component={Service}/> 
           <Route path="/contact" Component={Contact}/>
           <Route path="/task" Component={Task}/>
+          <Route path="/chat" Component={Chat}/>
           <Route path="/login" Component={Login}/>
           <Route path="/ai" Component={AIChat}/>
           <Route path="/register" Component={Register}/>

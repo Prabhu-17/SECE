@@ -28,7 +28,9 @@ function Login({ onLogin, onSwitch }) {
       setLoading(true)
       setMessage('')
 
-      const response = await api.post('/auth/login', formData)
+      const response = await api.post('/auth/login', formData, {
+        withCredentials: true,
+      })
 
       setMessage(response.data.message)
         alert("Login successful")

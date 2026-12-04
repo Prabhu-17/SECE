@@ -4,6 +4,9 @@ const helmet = require('helmet')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
 const errorHandler = require('./middleware/errorMiddleware')
+const http=require('http')
+const {Server}=require('socket.io')
+
 
 require('dotenv').config()
 
@@ -11,6 +14,35 @@ const app = express()
 
 connectDB()
 
+const server=http.createServer(app)
+
+const io = new Server(server, {
+  cors: {
+    origin: 'http://localhost:5173',
+    credentials: true,
+  },
+})
+
+// io.on("connection",(socket)=>{
+//     console.log("user connected");
+//     console.log("socket Id:",socket.id);
+//     socket.on("disconnect",()=>{
+//       console.log("user disconnected");      
+//     })
+// })
+// io.on("connection",(socket)=>{  
+//     socket.on('send_message', (message) => {
+//       console.log('Message received:', message)
+//     })
+// })
+// io.on("connection",(socket)=>{
+//     socket.emit('welcome',"greeting from server to client")
+// })
+// io.on("connection",(socket)=>{
+//   socket.on('send_messages',(message)=>{
+//     io.emit('receive_message',message)
+//   })
+// })
 // CORS configuration
 app.use(
   cors({
@@ -35,10 +67,10 @@ app.use('/ai',require('./routes/aiRoutes'))
 app.get('/api', (req, res) => {
   res.send('Get api working')
 })
-
+require('./sockets/chatSocket')(io)
 // Error handler should be last
 app.use(errorHandler)
 
-app.listen(3000, () => {
+server.listen(3000, () => {
   console.log('Server running on port 3000')
 })
